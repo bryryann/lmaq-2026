@@ -6,7 +6,7 @@
 
 ; MAPA DE MEMÓRIA
 IN_DECIMAL  EQU 2000H ; Decimal ASCII (3 caracteres)
-OUT_BIN     EQU 2300H ; Binário ASCII (8 caracteres)
+OUT_BIN     EQU 2300H ; Binário (8 bits)
 VALOR_BIN   EQU 2400H ; Valor numérico intermediário (1 byte)
 ERRO_FLAG   EQU 2501H ; Indicador de erro (1 byte)
 
@@ -174,6 +174,8 @@ GRAVA:
     INX H
     DCR C
     JNZ BINARIO
+
+    RET
 
 ; TRATAMENTO DE ERRO
 ERRO_ENTRADA:
